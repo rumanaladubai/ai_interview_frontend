@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="./index_style.css">
+    <meta charset="UTF-8">
+    <title>AI Logic Test</title>
+</head>
+
+<body>
+    <h1>AI Logic Test</h1>
+    <div id="results"></div>
+    <script src="../js/ai.js"></script>
+    <script>
+        // Mock question
+        const question = {
+            text: "Tell me a little about yourself.",
+            keywords: ["experience", "background", "skills", "passion", "role"],
+            ideal: "Focus on your professional background..."
+        };
+
+        // Test Case 1: Weak Answer
+        const weakAnswer = "I think I have some experience. Maybe I am good for this role.";
+        const weakResult = analyzeAnswer(question, weakAnswer);
+
+        // Test Case 2: Strong Answer
+        const strongAnswer = "I have 5 years of experience in this background. My skills include JavaScript and Python. I have a passion for coding and this role is perfect for me.";
+        const strongResult = analyzeAnswer(question, strongAnswer);
+
+        const resultsDiv = document.getElementById('results');
+        resultsDiv.innerHTML = `
+            <h2>Weak Answer Test</h2>
+            <pre>${JSON.stringify(weakResult, null, 2)}</pre>
+            
+            <h2>Strong Answer Test</h2>
+            <pre>${JSON.stringify(strongResult, null, 2)}</pre>
+        `;
+    </script>
+</body>
+
+</html>
